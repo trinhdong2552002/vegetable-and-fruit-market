@@ -1,0 +1,38 @@
+{
+  "name": "vegetable-and-fruit-market-nest",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/vegetable-and-fruit-market-nest/src",
+  "projectType": "application",
+  "tags": ["scope:backend", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/vegetable-and-fruit-market-nest"],
+      "options": {
+        "command": "nest build",
+        "cwd": "apps/vegetable-and-fruit-market-nest"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nest start --watch",
+        "cwd": "apps/vegetable-and-fruit-market-nest"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint \"{src,test}/**/*.ts\"",
+        "cwd": "apps/vegetable-and-fruit-market-nest"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "jest",
+        "cwd": "apps/vegetable-and-fruit-market-nest"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+import { ProductProps } from '@market/shared-domain';
+import { ApiClient } from '@market/shared-infrastructure';
+import { AdminProductRepository } from '../../domain/repositories/product.repository';
+
+export class ProductApiRepository implements AdminProductRepository {
+  constructor(private readonly apiClient: ApiClient) {}
+
+  findAll(): Promise<ProductProps[]> {
+    return this.apiClient.get<ProductProps[]>('/products');
+  }
+
+  findById(id: number): Promise<ProductProps | null> {
+    return this.apiClient.get<ProductProps | null>(`/products/${id}`);
+  }
+}
