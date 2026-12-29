@@ -15,7 +15,7 @@ import {
 import { GetUsersUseCase } from '../../../application/use-cases/management.use-cases';
 import { AdminUserItem } from '../../../domain/entities/admin.types';
 import { MockUserRepository } from '../../../infrastructure/repositories/mock-management.repository';
-import { AdminShell } from '../../../presentation/components/AdminShell';
+import { AdminShell } from '../../../presentation/components/admin-shell';
 
 const getUsersUseCase = new GetUsersUseCase(new MockUserRepository());
 
@@ -245,13 +245,12 @@ export default function UserManagementPage() {
                   </td>
                   <td className="px-5 py-4">
                     <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        user.status === 'Active'
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${user.status === 'Active'
                           ? 'bg-emerald-50 text-emerald-700'
                           : user.status === 'Invited'
                             ? 'bg-amber-50 text-amber-700'
                             : 'bg-rose-50 text-rose-700'
-                      }`}
+                        }`}
                     >
                       {user.status}
                     </span>

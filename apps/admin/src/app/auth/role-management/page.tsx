@@ -14,7 +14,7 @@ import {
 import { GetRolesUseCase } from '../../../application/use-cases/management.use-cases';
 import { RoleItem } from '../../../domain/entities/admin.types';
 import { MockRoleRepository } from '../../../infrastructure/repositories/mock-management.repository';
-import { AdminShell } from '../../../presentation/components/AdminShell';
+import { AdminShell } from '../../../presentation/components/admin-shell';
 
 const getRolesUseCase = new GetRolesUseCase(new MockRoleRepository());
 
@@ -222,11 +222,10 @@ export default function RoleManagementPage() {
                   </td>
                   <td className="px-5 py-4">
                     <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        role.status === 'Active'
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${role.status === 'Active'
                           ? 'bg-emerald-50 text-emerald-700'
                           : 'bg-slate-100 text-slate-600'
-                      }`}
+                        }`}
                     >
                       {role.status}
                     </span>

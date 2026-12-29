@@ -44,7 +44,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: 'Product',
+    title: 'Product Management',
     items: [
       {
         label: 'Product List',

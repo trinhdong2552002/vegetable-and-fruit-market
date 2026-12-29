@@ -3,7 +3,21 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/admin/src",
   "projectType": "application",
-  "tags": ["scope:admin", "type:app"],
+  "tags": [
+    "scope:admin",
+    "type:app"
+  ],
   "// targets": "to see all targets run: nx show project admin --web",
-  "targets": {}
+  "targets": {
+    "dev": {
+      "options": {
+        "port": 3001
+      }
+    },
+    "start": {
+      "options": {
+        "port": 3001
+      }
+    }
+  }
 }
