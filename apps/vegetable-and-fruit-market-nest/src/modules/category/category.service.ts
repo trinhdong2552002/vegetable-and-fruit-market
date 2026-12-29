@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Category } from './entity/category.entity';
@@ -12,11 +12,15 @@ export class CategoryService {
   ) {}
 
   getAllCategories(): Promise<Category[]> {
-    return this.categoryRepository.find();
+    return this.categoryRepository.find({ order: { name: 'ASC' } });
   }
 
-  getOneCategory(id: string): Promise<Category | null> {
-    return this.categoryRepository.findOneBy({ id });
+  async getOneCategory(id: string): Promise<Category> {
+    const category = await this.categoryRepository.findOneBy({ id });
+    if (!category) {
+      throw new NotFoundException('Category not found');
+    }
+    return category;
   }
 
   async createCategory(data: CategoryDto): Promise<Category> {
@@ -27,17 +31,18 @@ export class CategoryService {
   async updateCategory(id: string, data: CategoryDto): Promise<Category> {
     const category = await this.categoryRepository.findOneBy({ id });
     if (!category) {
-      throw new Error('Category not found');
+      throw new NotFoundException('Category not found');
     }
     const updatedCategory = this.categoryRepository.merge(category, data);
     return await this.categoryRepository.save(updatedCategory);
   }
 
-  async deleteCategory(id: string) {
+  async deleteCategory(id: string): Promise<{ deleted: boolean; id: string }> {
     const category = await this.categoryRepository.findOneBy({ id });
     if (!category) {
-      throw new Error('Category not found');
+      throw new NotFoundException('Category not found');
     }
-    await this.categoryRepository.delete(category);
+    await this.categoryRepository.delete(id);
+    return { deleted: true, id };
   }
 }

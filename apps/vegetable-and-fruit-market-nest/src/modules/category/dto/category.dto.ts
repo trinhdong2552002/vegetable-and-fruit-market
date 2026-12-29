@@ -1,23 +1,25 @@
-import { IsNotEmpty, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CategoryDto {
-  // No need to find category id because the class-validator will auto it
-  // id: string;
-
+  @ApiProperty({ example: 'Tropical Fruits', description: 'Category name' })
   @IsNotEmpty({ message: 'Name cannot be empty.' })
-  @IsString({
-    message: 'Name must be a string',
-  })
+  @IsString({ message: 'Name must be a string' })
   name: string;
 
-  @IsString({
-    message: 'Description must be a string',
+  @ApiPropertyOptional({
+    example: 'Fresh mangoes, dragon fruit, pineapples, and papayas.',
+    description: 'Category description',
   })
-  description: string;
+  @IsOptional()
+  @IsString({ message: 'Description must be a string' })
+  description?: string;
 
-  @IsNotEmpty({ message: 'ImageUrl cannot be empty.' })
-  @IsString({
-    message: 'ImageUrl must be a string',
+  @ApiPropertyOptional({
+    example: 'https://example.com/images/tropical-fruits.jpg',
+    description: 'Category image URL',
   })
-  imageUrl: string;
+  @IsOptional()
+  @IsString({ message: 'ImageUrl must be a string' })
+  imageUrl?: string;
 }

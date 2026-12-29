@@ -8,10 +8,17 @@ async function initializeApplication() {
   // The application is created using the AppModule as the root module.
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors({
+    origin: ['http://localhost:3001', 'http://localhost:3002'],
+    credentials: true,
+  });
+
   // Swagger configuration for API documentation
   const configSwagger = new DocumentBuilder()
     .setTitle('Vegetable and Fruit Market API')
-    .setDescription('The Vegetable and Fruit Market API.')
+    .setDescription(
+      'Admin (/api/*) and Portal (/portal/*) APIs for Vegetable and Fruit Market.',
+    )
     .setVersion('1.0')
     .build();
 
@@ -19,7 +26,7 @@ async function initializeApplication() {
   const documentFactory = () =>
     SwaggerModule.createDocument(app, configSwagger);
 
-  SwaggerModule.setup('api/vegetable-and-fruit-market', app, documentFactory());
+  SwaggerModule.setup('api/docs', app, documentFactory());
 
   app.useGlobalPipes(
     new ValidationPipe({
