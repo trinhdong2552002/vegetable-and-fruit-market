@@ -15,7 +15,7 @@
     "sourceMap": true,
     "rootDir": "./",
     "baseUrl": "./",
-    "outDir": "../../dist/apps/vegetable-and-fruit-market-nest",
+    "outDir": "../../dist/apps/api-nest",
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
